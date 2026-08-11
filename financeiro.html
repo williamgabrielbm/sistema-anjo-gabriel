@@ -3,96 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financeiro - Espaço Infantil Anjo Gabriel</title>
-    <style>
-        :root { --primary: #006437; --secondary: #2ecc71; --success: #27ae60; --danger: #e74c3c; --background: #f4f7f6; --sidebar-bg: #ffffff; --text: #333333; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; display: flex; height: 100vh; background-color: var(--background); color: var(--text); }
-        .sidebar { width: 250px; background-color: var(--sidebar-bg); box-shadow: 2px 0 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; z-index: 10; }
-        .logo-area { padding: 30px 20px; text-align: center; border-bottom: 1px solid #f0f0f0; }
-        .logo-area h2 { margin: 0; color: var(--primary); font-size: 1.5em; }
-        .logo-area span { color: var(--secondary); font-size: 0.9em; font-weight: bold; }
-        .menu { flex-grow: 1; padding: 20px 0; }
-        .menu a { display: block; padding: 15px 25px; color: #555; text-decoration: none; font-size: 16px; border-left: 4px solid transparent; transition: 0.3s; }
-        .menu a:hover, .menu a.ativo { background-color: #f8f9fa; border-left-color: var(--primary); color: var(--primary); font-weight: bold; }
-        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
-        h1 { margin-top: 0; color: var(--primary); }
-        .tabela-container { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
-        th { background-color: #f8f9fa; color: var(--primary); font-weight: 600; }
-        .btn-status { padding: 8px 15px; border: none; border-radius: 20px; font-weight: bold; cursor: pointer; color: white; }
-        .btn-pendente { background-color: var(--danger); }
-        .btn-pago { background-color: var(--success); }
-        .dia-destaque { background-color: #e8f4f8; padding: 5px 10px; border-radius: 5px; font-weight: bold; color: var(--secondary); }
-    </style>
+    <meta name="theme-color" content="#083a4b">
+    <title>Financeiro | Espaço Infantil Anjo Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-anjo-gabriel.png" alt=""><span class="brand-copy"><strong>Anjo Gabriel</strong><span>Gestão escolar</span></span></a>
+            <p class="nav-label">Menu principal</p>
+            <nav class="nav-list">
+                <a class="nav-link" href="index.html"><span data-icon="dashboard"></span>Painel</a>
+                <a class="nav-link" href="cadastro.html"><span data-icon="student"></span>Novo cadastro</a>
+                <a class="nav-link" href="contratos.html"><span data-icon="contract"></span>Contratos</a>
+                <a class="nav-link active" href="financeiro.html" aria-current="page"><span data-icon="wallet"></span>Financeiro</a>
+            </nav>
+            <div class="sidebar-footer"><div class="school-card"><span>Ambiente de gestão</span><strong>Espaço Infantil Anjo Gabriel</strong></div></div>
+        </aside>
+        <button class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
 
-    <aside class="sidebar">
-        <div class="logo-area">
-            <h2>Anjo Gabriel</h2>
-            <span>SISTEMA DE GESTÃO</span>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button>
+                <div class="topbar-title"><strong>Controle financeiro</strong><span data-today>Hoje</span></div>
+                <div class="profile-chip"><span class="avatar">AG</span><span>Administração</span></div>
+            </header>
+
+            <main class="page" id="conteudo">
+                <div class="page-header">
+                    <div><p class="eyebrow">Mensalidades</p><h1>Financeiro</h1><p class="page-subtitle">Cada tela representa uma competência. Agosto será recebido em setembro.</p></div>
+                    <div class="header-actions"><a class="btn btn-primary" href="cadastro.html"><span data-icon="plus"></span>Novo aluno</a></div>
+                </div>
+
+                <section class="competence-toolbar panel" aria-label="Competência selecionada">
+                    <span class="competence-toolbar-icon" data-icon="calendar"></span>
+                    <div><span>Competência selecionada</span><strong>Agosto de 2026</strong></div>
+                    <span class="badge badge-paid">Em andamento</span>
+                </section>
+
+                <section class="financial-summary" aria-label="Resumo financeiro">
+                    <article class="panel summary-card"><span class="summary-icon" data-icon="student"></span><span class="summary-copy"><span>Total de alunos</span><strong id="totalCount">0</strong></span></article>
+                    <article class="panel summary-card"><span class="summary-icon" style="--summary-bg: var(--brand-50); --summary-color: var(--brand-700)" data-icon="check"></span><span class="summary-copy"><span>Pagamentos recebidos</span><strong id="paidCount">0</strong></span></article>
+                    <article class="panel summary-card"><span class="summary-icon" style="--summary-bg: var(--coral-100); --summary-color: var(--coral-600)" data-icon="clock"></span><span class="summary-copy"><span>Pagamentos pendentes</span><strong id="pendingCount">0</strong></span></article>
+                </section>
+
+                <section class="panel" aria-labelledby="titulo-mensalidades">
+                    <div class="panel-header"><div><h2 id="titulo-mensalidades">Mensalidades dos alunos</h2><p>Ordenadas pelo dia de vencimento</p></div></div>
+                    <div class="toolbar">
+                        <label class="search-field"><span data-icon="search"></span><span class="optional" style="position:absolute;clip:rect(0,0,0,0)">Buscar aluno ou responsável</span><input class="field" id="searchPayment" type="search" placeholder="Buscar aluno ou responsável..."></label>
+                        <div class="filter-group" aria-label="Filtrar por situação">
+                            <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+                            <button class="filter-btn" type="button" data-filter="pendente">Pendentes</button>
+                            <button class="filter-btn" type="button" data-filter="pago">Pagos</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Aluno</th><th>Responsável</th><th>Vencimento</th><th>Situação</th><th>Ação</th></tr></thead>
+                            <tbody id="corpoTabelaFinanceiro"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
         </div>
-        <nav class="menu">
-            <a href="index.html">📊 Dashboard</a>
-            <a href="cadastro.html">📝 Novo Cadastro</a>
-            <a href="contratos.html">🖨️ Contratos</a>
-            <a href="financeiro.html" class="ativo">💰 Financeiro</a>
-        </nav>
-    </aside>
+    </div>
 
-    <main class="main-content">
-        <h1>Controle de Mensalidades</h1>
-        <div class="tabela-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Criança</th>
-                        <th>Responsável</th>
-                        <th>Vencimento</th>
-                        <th>Status</th>
-                        <th>Ação</th>
-                    </tr>
-                </thead>
-                <tbody id="corpoTabelaFinanceiro"></tbody>
-            </table>
-        </div>
-    </main>
-
+    <div class="toast" id="appToast" role="status" aria-live="polite"><span class="toast-icon" data-icon="check"></span><span><strong>Situação atualizada</strong><span>O pagamento foi alterado.</span></span></div>
+    <script src="app.js"></script>
     <script>
-        function carregarTabela() {
-            const alunos = JSON.parse(localStorage.getItem('alunosAnjoGabriel')) || [];
-            const pagamentos = JSON.parse(localStorage.getItem('pagamentosAnjoGabriel')) || {};
+        let activeFilter = 'todos';
+        const searchInput = document.getElementById('searchPayment');
+
+        function updateSummary(students, payments) {
+            const paid = students.filter((_, index) => payments[index] === 'pago').length;
+            document.getElementById('totalCount').textContent = students.length;
+            document.getElementById('paidCount').textContent = paid;
+            document.getElementById('pendingCount').textContent = Math.max(students.length - paid, 0);
+        }
+
+        function loadTable() {
+            const students = getStudents();
+            const payments = getPayments();
             const tbody = document.getElementById('corpoTabelaFinanceiro');
-            tbody.innerHTML = '';
+            const query = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+            updateSummary(students, payments);
 
-            const alunosOrdenados = alunos.map((a, i) => ({ ...a, indexOriginal: i }))
-                                          .sort((a, b) => (parseInt(a.diaVencimento) || 99) - (parseInt(b.diaVencimento) || 99));
+            const filtered = students
+                .map((student, index) => ({ ...student, originalIndex: index, status: payments[index] || 'pendente' }))
+                .filter(student => activeFilter === 'todos' || student.status === activeFilter)
+                .filter(student => !query || `${student.nomeCrianca} ${student.nomeResponsavel}`.toLocaleLowerCase('pt-BR').includes(query))
+                .sort((a, b) => Number(a.diaVencimento || 99) - Number(b.diaVencimento || 99));
 
-            alunosOrdenados.forEach(aluno => {
-                const i = aluno.indexOriginal;
-                const status = pagamentos[i] || 'pendente';
-                
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><strong>${aluno.nomeCrianca}</strong></td>
-                    <td>${aluno.nomeResponsavel}</td>
-                    <td><span class="dia-destaque">Dia ${aluno.diaVencimento || '--'}</span></td>
-                    <td><span style="color: ${status==='pago'?'#27ae60':'#e74c3c'}; font-weight: bold;">${status==='pago'?'Pago':'Pendente'}</span></td>
-                    <td><button class="btn-status ${status==='pago'?'btn-pago':'btn-pendente'}" onclick="mudarStatus(${i})">${status==='pago'?'Desfazer':'Marcar Pago'}</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td class="table-empty" colspan="5"><div class="empty-state"><span class="empty-state-icon" data-icon="wallet"></span><h3>Nenhuma mensalidade encontrada</h3><p>${students.length ? 'Ajuste a busca ou escolha outro filtro.' : 'Cadastre um aluno para começar o controle financeiro.'}</p>${students.length ? '' : '<a class="btn btn-primary" href="cadastro.html">Cadastrar aluno</a>'}</div></td></tr>`;
+                tbody.querySelectorAll('[data-icon]').forEach(element => element.innerHTML = icons[element.dataset.icon] || '');
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(student => `
+                <tr>
+                    <td><div class="person-cell"><span class="student-avatar">${initials(student.nomeCrianca)}</span><span><strong>${escapeHtml(student.nomeCrianca)}</strong><span>Aluno cadastrado</span></span></div></td>
+                    <td>${escapeHtml(student.nomeResponsavel)}</td>
+                    <td><span class="due-date">Dia ${escapeHtml(student.diaVencimento || '--')}</span></td>
+                    <td><span class="badge ${student.status === 'pago' ? 'badge-paid' : 'badge-pending'}">${student.status === 'pago' ? 'Pago' : 'Pendente'}</span></td>
+                    <td><button class="table-action" type="button" data-payment-index="${student.originalIndex}">${student.status === 'pago' ? 'Marcar pendente' : 'Marcar como pago'}</button></td>
+                </tr>`).join('');
         }
 
-        function mudarStatus(index) {
-            let pagamentos = JSON.parse(localStorage.getItem('pagamentosAnjoGabriel')) || {};
-            pagamentos[index] = pagamentos[index] === 'pago' ? 'pendente' : 'pago';
-            localStorage.setItem('pagamentosAnjoGabriel', JSON.stringify(pagamentos));
-            carregarTabela();
-        }
+        document.getElementById('corpoTabelaFinanceiro').addEventListener('click', event => {
+            const button = event.target.closest('[data-payment-index]');
+            if (!button) return;
+            const index = button.dataset.paymentIndex;
+            const payments = getPayments();
+            payments[index] = payments[index] === 'pago' ? 'pendente' : 'pago';
+            localStorage.setItem('pagamentosAnjoGabriel', JSON.stringify(payments));
+            loadTable();
+            showToast('Situação atualizada', payments[index] === 'pago' ? 'Mensalidade marcada como paga.' : 'Mensalidade marcada como pendente.');
+        });
 
-        carregarTabela();
+        searchInput.addEventListener('input', loadTable);
+        document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter;
+            document.querySelectorAll('[data-filter]').forEach(item => item.classList.toggle('active', item === button));
+            loadTable();
+        }));
+
+        loadTable();
     </script>
 </body>
 </html>

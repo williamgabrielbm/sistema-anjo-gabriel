@@ -3,89 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Espaço Infantil Anjo Gabriel</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
-    <style>
-        :root {
-            --primary: #006437;
-            --secondary: #2ecc71;
-            --background: #f4f7f6;
-            --sidebar-bg: #ffffff;
-            --text: #333333;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0; padding: 0; display: flex; height: 100vh;
-            background-color: var(--background); color: var(--text);
-        }
-        .sidebar { width: 250px; background-color: var(--sidebar-bg); box-shadow: 2px 0 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; z-index: 10; }
-        .logo-area { padding: 30px 20px; text-align: center; border-bottom: 1px solid #f0f0f0; }
-        .logo-area h2 { margin: 0; color: var(--primary); font-size: 1.5em; }
-        .logo-area span { color: var(--secondary); font-size: 0.9em; font-weight: bold; }
-        .menu { flex-grow: 1; padding: 20px 0; }
-        .menu a { display: block; padding: 15px 25px; color: #555; text-decoration: none; font-size: 16px; border-left: 4px solid transparent; transition: 0.3s; }
-        .menu a:hover, .menu a.ativo { background-color: #f8f9fa; border-left-color: var(--primary); color: var(--primary); font-weight: bold; }
-        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
-        h1 { margin-top: 0; color: var(--primary); }
-        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-left: 5px solid var(--secondary); }
-        .card h3 { margin: 0 0 10px 0; color: #7f8c8d; font-size: 1em; font-weight: normal; }
-        .card .numero { font-size: 2.5em; font-weight: bold; color: var(--primary); margin: 0; }
-        .grafico-container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-    </style>
+    <meta name="theme-color" content="#083a4b">
+    <title>Painel | Espaço Infantil Anjo Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <aside class="sidebar">
-        <div class="logo-area">
-            <h2>Anjo Gabriel</h2>
-            <span>SISTEMA DE GESTÃO</span>
-        </div>
-        <nav class="menu">
-            <a href="index.html" class="ativo">📊 Dashboard</a>
-            <a href="cadastro.html">📝 Novo Cadastro</a>
-            <a href="contratos.html">🖨️ Contratos</a>
-            <a href="financeiro.html">💰 Financeiro</a>
-        </nav>
-    </aside>
-
-    <main class="main-content">
-        <h1>Visão Geral</h1>
-        <div class="cards">
-            <div class="card">
-                <h3>Total de Alunos</h3>
-                <p class="numero" id="dashTotalAlunos">0</p>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <a class="brand" href="index.html" aria-label="Espaço Infantil Anjo Gabriel">
+                <img class="brand-logo" src="assets/logo-anjo-gabriel.png" alt="">
+                <span class="brand-copy"><strong>Anjo Gabriel</strong><span>Gestão escolar</span></span>
+            </a>
+            <p class="nav-label">Menu principal</p>
+            <nav class="nav-list">
+                <a class="nav-link active" href="index.html" aria-current="page"><span data-icon="dashboard"></span>Painel</a>
+                <a class="nav-link" href="cadastro.html"><span data-icon="student"></span>Novo cadastro</a>
+                <a class="nav-link" href="contratos.html"><span data-icon="contract"></span>Contratos</a>
+                <a class="nav-link" href="financeiro.html"><span data-icon="wallet"></span>Financeiro</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="school-card"><span>Ambiente de gestão</span><strong>Espaço Infantil Anjo Gabriel</strong></div>
             </div>
-            <div class="card" style="border-left-color: var(--primary);">
-                <h3>Contratos Ativos</h3>
-                <p class="numero" id="dashContratos">0</p>
-            </div>
-        </div>
-        <div class="grafico-container">
-            <h3 style="color: var(--primary); margin-top: 0;">Crescimento de Matrículas</h3>
-            <canvas id="meuGrafico" height="80"></canvas>
-        </div>
-    </main>
+        </aside>
+        <button class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
 
+        <div class="app-main">
+            <header class="topbar">
+                <button class="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button>
+                <div class="topbar-title"><strong>Visão geral</strong><span data-today>Hoje</span></div>
+                <div class="profile-chip" aria-label="Perfil de administração"><span class="avatar">AG</span><span>Administração</span></div>
+            </header>
+
+            <main class="page" id="conteudo">
+                <div class="page-header" data-animate>
+                    <div>
+                        <p class="eyebrow">Gestão da escolinha</p>
+                        <h1>Bom dia! O que vamos organizar?</h1>
+                        <p class="page-subtitle">Um caminho simples para cuidar das matrículas, contratos e mensalidades.</p>
+                    </div>
+                    <a class="btn btn-primary" href="cadastro.html"><span data-icon="plus"></span>Nova matrícula</a>
+                </div>
+
+                <section class="competence-hero" data-animate aria-labelledby="titulo-competencia">
+                    <div class="competence-copy">
+                        <span class="competence-label"><span data-icon="calendar"></span> Competência atual</span>
+                        <h2 id="titulo-competencia">Agosto de 2026</h2>
+                        <p>Os atendimentos deste mês serão cobrados em setembro. Confira os cadastros e acompanhe os recebimentos.</p>
+                    </div>
+                    <div class="competence-status">
+                        <span class="status-dot"></span>
+                        <span><small>Situação</small><strong>Em andamento</strong></span>
+                    </div>
+                </section>
+
+                <section class="workflow-panel panel" data-animate aria-labelledby="titulo-fluxo">
+                    <div class="panel-header">
+                        <div><p class="section-kicker">Fluxo do mês</p><h2 id="titulo-fluxo">Continue de onde precisa</h2></div>
+                    </div>
+                    <div class="workflow-grid">
+                        <a class="workflow-card" href="cadastro.html">
+                            <span class="workflow-number">1</span><span class="workflow-icon" data-icon="student"></span>
+                            <span class="workflow-copy"><strong>Cadastro</strong><span>Dados da criança e responsável</span></span><span class="workflow-arrow" data-icon="arrow"></span>
+                        </a>
+                        <a class="workflow-card" href="contratos.html">
+                            <span class="workflow-number">2</span><span class="workflow-icon" data-icon="contract"></span>
+                            <span class="workflow-copy"><strong>Contrato</strong><span>Plano, frequência e valor</span></span><span class="workflow-arrow" data-icon="arrow"></span>
+                        </a>
+                        <a class="workflow-card" href="financeiro.html">
+                            <span class="workflow-number">3</span><span class="workflow-icon" data-icon="wallet"></span>
+                            <span class="workflow-copy"><strong>Mensalidade</strong><span>Competência e pagamento</span></span><span class="workflow-arrow" data-icon="arrow"></span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="dashboard-bottom">
+                    <section class="panel overview-panel" data-animate aria-labelledby="titulo-resumo">
+                        <div class="panel-header"><div><p class="section-kicker">Resumo</p><h2 id="titulo-resumo">Situação da competência</h2></div><a class="text-link" href="financeiro.html">Ver financeiro <span data-icon="arrow"></span></a></div>
+                        <div class="compact-metrics">
+                            <div><span>Alunos ativos</span><strong id="dashTotalAlunos">0</strong></div>
+                            <div><span>Pagamentos recebidos</span><strong id="dashPagos">0</strong></div>
+                            <div><span>Pagamentos pendentes</span><strong id="dashPendentes">0</strong></div>
+                        </div>
+                        <div class="payment-progress">
+                            <div class="progress-head"><span>Recebimento da competência</span><strong id="paidPercent">0%</strong></div>
+                            <div class="progress-track"><div class="progress-bar" id="paidBar" style="--progress: 0%"></div></div>
+                            <span id="pendingPercent" hidden>0%</span><div id="pendingBar" hidden></div>
+                        </div>
+                    </section>
+
+                    <aside class="panel next-step-card" data-animate>
+                        <span class="next-step-icon" data-icon="clock"></span>
+                        <p class="section-kicker">Próxima rotina</p>
+                        <h2>Fechamento em 1º de setembro</h2>
+                        <p>Ao virar o mês, agosto é fechado e a cobrança fica pronta para pagamento.</p>
+                        <a class="btn btn-secondary btn-block" href="financeiro.html">Conferir mensalidades</a>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
     <script>
-        const alunos = JSON.parse(localStorage.getItem('alunosAnjoGabriel')) || [];
-        document.getElementById('dashTotalAlunos').innerText = alunos.length;
-        document.getElementById('dashContratos').innerText = alunos.length;
+        const students = getStudents();
+        const payments = getPayments();
+        const paid = students.filter((_, index) => payments[index] === 'pago').length;
+        const pending = Math.max(students.length - paid, 0);
+        const paidPercentage = students.length ? Math.round((paid / students.length) * 100) : 0;
+        const pendingPercentage = students.length ? 100 - paidPercentage : 0;
 
-        const ctx = document.getElementById('meuGrafico').getContext('2d');
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['Janeiro', 'Fevereiro', 'Março'],
-                datasets: [{
-                    label: 'Alunos Cadastrados',
-                    data: [5, 12, alunos.length], 
-                    backgroundColor: '#2ecc71',
-                    borderRadius: 5
-                }]
-            },
-            options: { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
-        });
+        document.getElementById('dashTotalAlunos').textContent = students.length;
+        document.getElementById('dashPagos').textContent = paid;
+        document.getElementById('dashPendentes').textContent = pending;
+        document.getElementById('paidPercent').textContent = `${paidPercentage}%`;
+        document.getElementById('pendingPercent').textContent = `${pendingPercentage}%`;
+        document.getElementById('paidBar').style.width = `${paidPercentage}%`;
+        document.getElementById('pendingBar').style.width = `${pendingPercentage}%`;
+
     </script>
 </body>
 </html>

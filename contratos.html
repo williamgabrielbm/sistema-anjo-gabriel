@@ -3,112 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contratos - Espaço Infantil Anjo Gabriel</title>
-    <style>
-        :root { --primary: #006437; --secondary: #2ecc71; --background: #f4f7f6; --sidebar-bg: #ffffff; --text: #333333; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; display: flex; height: 100vh; background-color: var(--background); color: var(--text); }
-        .sidebar { width: 250px; background-color: var(--sidebar-bg); box-shadow: 2px 0 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; z-index: 10; }
-        .logo-area { padding: 30px 20px; text-align: center; border-bottom: 1px solid #f0f0f0; }
-        .logo-area h2 { margin: 0; color: var(--primary); font-size: 1.5em; }
-        .logo-area span { color: var(--secondary); font-size: 0.9em; font-weight: bold; }
-        .menu { flex-grow: 1; padding: 20px 0; }
-        .menu a { display: block; padding: 15px 25px; color: #555; text-decoration: none; font-size: 16px; border-left: 4px solid transparent; transition: 0.3s; }
-        .menu a:hover, .menu a.ativo { background-color: #f8f9fa; border-left-color: var(--primary); color: var(--primary); font-weight: bold; }
-        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
-        h1 { margin-top: 0; color: var(--primary); }
-        .form-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); max-width: 600px; margin-bottom: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        .btn-acao { width: 100%; padding: 12px; background-color: var(--primary); color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
-        #areaContrato { padding: 40px; border: 1px solid #ccc; background-color: white; display: none; line-height: 1.6; text-align: justify; }
-        
-        @media print {
-            body { background: white; }
-            .sidebar, .form-container, h1 { display: none !important; }
-            .main-content { padding: 0; overflow: visible; }
-            #areaContrato { display: block !important; border: none; padding: 0; margin: 0; }
-        }
-    </style>
+    <meta name="theme-color" content="#083a4b">
+    <title>Contratos | Espaço Infantil Anjo Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-anjo-gabriel.png" alt=""><span class="brand-copy"><strong>Anjo Gabriel</strong><span>Gestão escolar</span></span></a>
+            <p class="nav-label">Menu principal</p>
+            <nav class="nav-list">
+                <a class="nav-link" href="index.html"><span data-icon="dashboard"></span>Painel</a>
+                <a class="nav-link" href="cadastro.html"><span data-icon="student"></span>Novo cadastro</a>
+                <a class="nav-link active" href="contratos.html" aria-current="page"><span data-icon="contract"></span>Contratos</a>
+                <a class="nav-link" href="financeiro.html"><span data-icon="wallet"></span>Financeiro</a>
+            </nav>
+            <div class="sidebar-footer"><div class="school-card"><span>Ambiente de gestão</span><strong>Espaço Infantil Anjo Gabriel</strong></div></div>
+        </aside>
+        <button class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
 
-    <aside class="sidebar">
-        <div class="logo-area">
-            <h2>Anjo Gabriel</h2>
-            <span>SISTEMA DE GESTÃO</span>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button>
+                <div class="topbar-title"><strong>Gerador de contratos</strong><span data-today>Hoje</span></div>
+                <div class="profile-chip"><span class="avatar">AG</span><span>Administração</span></div>
+            </header>
+
+            <main class="page" id="conteudo">
+                <div class="page-header">
+                    <div><p class="eyebrow">Documentos</p><h1>Contratos</h1><p class="page-subtitle">Preencha os dados ao lado para preparar o contrato da matrícula.</p></div>
+                </div>
+
+                <div class="contract-layout">
+                    <section class="panel control-panel" aria-labelledby="titulo-configuracao">
+                        <h2 id="titulo-configuracao">Configurar contrato</h2>
+                        <p>Selecione o aluno e informe as condições da matrícula.</p>
+                        <div class="form-group">
+                            <label for="selectAlunoContrato">Aluno</label>
+                            <select class="field" id="selectAlunoContrato"><option value="">Selecione um aluno</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectPlano">Plano de matrícula</label>
+                            <select class="field" id="selectPlano">
+                                <option value="Meio Período (Matutino)">Meio período — manhã</option>
+                                <option value="Meio Período (Vespertino)">Meio período — tarde</option>
+                                <option value="Período Integral">Período integral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Dias contratados</label>
+                            <div class="weekday-picker" aria-label="Dias da semana">
+                                <label><input type="checkbox" value="Segunda" checked><span>Seg</span></label>
+                                <label><input type="checkbox" value="Terça" checked><span>Ter</span></label>
+                                <label><input type="checkbox" value="Quarta" checked><span>Qua</span></label>
+                                <label><input type="checkbox" value="Quinta" checked><span>Qui</span></label>
+                                <label><input type="checkbox" value="Sexta" checked><span>Sex</span></label>
+                            </div>
+                            <small class="field-hint">A mensalidade considera somente os dias escolhidos.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="valorMensalidade">Valor da mensalidade</label>
+                            <input class="field" type="text" id="valorMensalidade" inputmode="decimal" placeholder="R$ 850,00">
+                            <small class="field-hint">Informe o valor acertado com o responsável.</small>
+                        </div>
+                        <div class="button-stack">
+                            <button class="btn btn-primary btn-block" type="button" id="btnGerar"><span data-icon="document"></span>Gerar visualização</button>
+                            <button class="btn btn-secondary btn-block" type="button" id="btnImprimir" hidden><span data-icon="printer"></span>Imprimir ou salvar PDF</button>
+                        </div>
+                    </section>
+
+                    <section class="panel document-panel" aria-label="Visualização do contrato">
+                        <div class="document-toolbar"><span>Pré-visualização do documento</span><span id="documentStatus">Aguardando preenchimento</span></div>
+                        <div class="document-paper empty-document" id="areaContrato">
+                            <div class="empty-state" id="contractEmpty">
+                                <span class="empty-state-icon" data-icon="document"></span>
+                                <h3>Seu contrato aparecerá aqui</h3>
+                                <p>Selecione um aluno, escolha o plano e clique em “Gerar visualização”.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
         </div>
-        <nav class="menu">
-            <a href="index.html">📊 Dashboard</a>
-            <a href="cadastro.html">📝 Novo Cadastro</a>
-            <a href="contratos.html" class="ativo">🖨️ Contratos</a>
-            <a href="financeiro.html">💰 Financeiro</a>
-        </nav>
-    </aside>
+    </div>
 
-    <main class="main-content">
-        <h1>Gerador de Contratos</h1>
-        <div class="form-container area-controles">
-            <div class="form-group">
-                <label>Selecione o Aluno:</label>
-                <select id="selectAlunoContrato">
-                    <option value="">-- Escolha um aluno --</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Plano de Matrícula:</label>
-                <select id="selectPlano">
-                    <option value="Meio Período (Matutino)">Meio Período (Matutino)</option>
-                    <option value="Meio Período (Vespertino)">Meio Período (Vespertino)</option>
-                    <option value="Período Integral">Período Integral</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Valor da Mensalidade (R$):</label>
-                <input type="text" id="valorMensalidade" placeholder="Ex: 850,00">
-            </div>
-            <button onclick="gerarContrato()" class="btn-acao">Visualizar Contrato</button>
-            <button onclick="window.print()" class="btn-acao" style="background-color: var(--secondary); display: none;" id="btnImprimir">Salvar PDF / Imprimir</button>
-        </div>
-        <div id="areaContrato"></div>
-    </main>
-
+    <div class="toast" id="appToast" role="status" aria-live="polite"><span class="toast-icon" data-icon="check"></span><span><strong>Contrato atualizado</strong><span>A visualização está pronta.</span></span></div>
+    <script src="app.js"></script>
     <script>
-        const alunos = JSON.parse(localStorage.getItem('alunosAnjoGabriel')) || [];
-        const select = document.getElementById('selectAlunoContrato');
-        
-        alunos.forEach((aluno, index) => {
-            const opt = document.createElement('option');
-            opt.value = index;
-            opt.textContent = `${aluno.nomeCrianca} (Resp: ${aluno.nomeResponsavel})`;
-            select.appendChild(opt);
+        const students = getStudents();
+        const studentSelect = document.getElementById('selectAlunoContrato');
+        students.forEach((student, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = `${student.nomeCrianca} — ${student.nomeResponsavel}`;
+            studentSelect.appendChild(option);
         });
 
-        function gerarContrato() {
-            const index = document.getElementById('selectAlunoContrato').value;
-            const plano = document.getElementById('selectPlano').value;
-            const valor = document.getElementById('valorMensalidade').value;
-            
-            if (index === "") return alert("Selecione um aluno!");
-            const aluno = alunos[index];
-            
-            const html = `
-                <h2 style="text-align: center; color: #000;">CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS</h2>
-                <p>Pelo presente instrumento particular, o <strong>Espaço Infantil Anjo Gabriel</strong> e <strong>${aluno.nomeResponsavel}</strong> (telefone: ${aluno.telefone}), responsável legal pelo menor <strong>${aluno.nomeCrianca}</strong>, nascido(a) em ${aluno.dataNascimento}, firmam contrato:</p>
-                <p><strong>Cláusula 1ª:</strong> O CONTRATADO prestará serviços no regime de <strong>${plano}</strong>.</p>
-                <p><strong>Cláusula 2ª:</strong> O CONTRATANTE pagará mensalidade de <strong>R$ ${valor || '_______'}</strong>, com vencimento todo dia <strong>${aluno.diaVencimento}</strong> de cada mês.</p>
-                <p><strong>Observações:</strong> ${aluno.observacoes || 'Nenhuma restrição.'}</p>
-                <br><br><br>
-                <p style="text-align: center;">___________________________________________________</p>
-                <p style="text-align: center;"><strong>${aluno.nomeResponsavel}</strong></p>
-                <p style="text-align: center;">___________________________________________________</p>
-                <p style="text-align: center;"><strong>Espaço Infantil Anjo Gabriel</strong></p>
-            `;
-            
-            document.getElementById('areaContrato').innerHTML = html;
-            document.getElementById('areaContrato').style.display = 'block';
-            document.getElementById('btnImprimir').style.display = 'block';
-        }
+        const amountInput = document.getElementById('valorMensalidade');
+        amountInput.addEventListener('input', () => {
+            const digits = amountInput.value.replace(/\D/g, '');
+            amountInput.value = digits ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(digits) / 100) : '';
+        });
+
+        document.getElementById('btnGerar').addEventListener('click', () => {
+            const index = studentSelect.value;
+            if (index === '') {
+                studentSelect.focus();
+                showToast('Selecione um aluno', 'Escolha um cadastro para gerar o contrato.');
+                return;
+            }
+            const student = students[Number(index)];
+            const plan = document.getElementById('selectPlano').value;
+            const contractedDays = [...document.querySelectorAll('.weekday-picker input:checked')].map(input => input.value);
+            if (!contractedDays.length) {
+                showToast('Escolha os dias', 'Selecione pelo menos um dia de atendimento.');
+                return;
+            }
+            const schedule = contractedDays.join(', ');
+            const amount = amountInput.value || 'R$ _______';
+            const generatedAt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(new Date());
+            const area = document.getElementById('areaContrato');
+            area.classList.remove('empty-document');
+            area.innerHTML = `
+                <article class="contract-content">
+                    <header class="contract-letterhead">
+                        <img class="contract-brand-logo" src="assets/logo-anjo-gabriel.png" alt="Logo do Espaço Infantil Anjo Gabriel">
+                        <div class="contract-brand-copy">
+                            <strong>Espaço Infantil Anjo Gabriel</strong>
+                            <span>Berçário • Maternal • Infantil</span>
+                        </div>
+                        <span class="contract-document-badge">Documento contratual</span>
+                    </header>
+
+                    <div class="contract-title">
+                        <p>Contrato de matrícula</p>
+                        <h2>Prestação de Serviços de Cuidado e Desenvolvimento Infantil</h2>
+                        <p class="contract-subtitle">Documento preparado em ${escapeHtml(generatedAt)}</p>
+                    </div>
+
+                    <div class="contract-summary" aria-label="Resumo do contrato">
+                        <div class="contract-summary-item"><span>Criança</span><strong>${escapeHtml(student.nomeCrianca)}</strong></div>
+                        <div class="contract-summary-item"><span>Nascimento</span><strong>${formatDate(student.dataNascimento)}</strong></div>
+                        <div class="contract-summary-item"><span>Responsável</span><strong>${escapeHtml(student.nomeResponsavel)}</strong></div>
+                        <div class="contract-summary-item"><span>Contato</span><strong>${escapeHtml(student.telefone)}</strong></div>
+                        <div class="contract-summary-item"><span>Plano contratado</span><strong>${escapeHtml(plan)}</strong></div>
+                        <div class="contract-summary-item"><span>Mensalidade</span><strong>${escapeHtml(amount)}</strong></div>
+                        <div class="contract-summary-item contract-summary-wide"><span>Dias contratados</span><strong>${escapeHtml(schedule)}</strong></div>
+                    </div>
+
+                    <section class="contract-clause">
+                        <span class="contract-clause-number">01</span>
+                        <div><h3>Das partes e do objeto</h3><p>O <strong>Espaço Infantil Anjo Gabriel</strong> e <strong>${escapeHtml(student.nomeResponsavel)}</strong>, responsável legal por <strong>${escapeHtml(student.nomeCrianca)}</strong>, firmam o presente instrumento para a prestação de serviços de cuidado e desenvolvimento infantil.</p></div>
+                    </section>
+                    <section class="contract-clause">
+                        <span class="contract-clause-number">02</span>
+                        <div><h3>Do atendimento</h3><p>O atendimento será prestado conforme o plano <strong>${escapeHtml(plan)}</strong>, nos dias <strong>${escapeHtml(schedule)}</strong>, respeitando os horários e demais condições acordadas entre as partes.</p></div>
+                    </section>
+                    <section class="contract-clause">
+                        <span class="contract-clause-number">03</span>
+                        <div><h3>Da mensalidade e competência</h3><p>A mensalidade base é de <strong>${escapeHtml(amount)}</strong>. Cada competência corresponde ao mês do atendimento e será paga no mês seguinte, com vencimento contratual no dia <strong>${escapeHtml(student.diaVencimento)}</strong>. Quando a data não for útil, o vencimento passa para o próximo dia útil.</p></div>
+                    </section>
+                    <section class="contract-clause">
+                        <span class="contract-clause-number">04</span>
+                        <div><h3>Da proporcionalidade e frequência</h3><p>Primeira e última competências, alterações de plano e ausências programadas aprovadas serão calculadas proporcionalmente aos dias faturáveis, conforme as regras vigentes do Espaço Infantil.</p></div>
+                    </section>
+
+                    <div class="contract-observation">
+                        <strong>Observações sobre a criança</strong>
+                        <p>${escapeHtml(student.observacoes || 'Nenhuma observação informada.')}</p>
+                    </div>
+
+                    <p class="contract-date">Umuarama, Paraná — ${escapeHtml(generatedAt)}</p>
+                    <div class="signature-grid">
+                        <div class="signature"><strong>${escapeHtml(student.nomeResponsavel)}</strong><span>Responsável legal</span></div>
+                        <div class="signature"><strong>Espaço Infantil Anjo Gabriel</strong><span>Contratado</span></div>
+                    </div>
+                    <footer class="contract-footer">Espaço Infantil Anjo Gabriel • Educação, cuidado e acolhimento em cada etapa.</footer>
+                </article>`;
+            document.getElementById('btnImprimir').hidden = false;
+            document.getElementById('documentStatus').textContent = `Contrato de ${student.nomeCrianca}`;
+            showToast('Visualização gerada', 'Confira os dados antes de imprimir o documento.');
+        });
+
+        document.getElementById('btnImprimir').addEventListener('click', () => window.print());
     </script>
 </body>
 </html>

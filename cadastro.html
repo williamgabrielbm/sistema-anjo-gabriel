@@ -3,95 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novo Cadastro - Espaço Infantil Anjo Gabriel</title>
-    <style>
-        :root {
-            --primary: #006437; --secondary: #2ecc71; --background: #f4f7f6; --sidebar-bg: #ffffff; --text: #333333;
-        }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; display: flex; height: 100vh; background-color: var(--background); color: var(--text); }
-        .sidebar { width: 250px; background-color: var(--sidebar-bg); box-shadow: 2px 0 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; z-index: 10; }
-        .logo-area { padding: 30px 20px; text-align: center; border-bottom: 1px solid #f0f0f0; }
-        .logo-area h2 { margin: 0; color: var(--primary); font-size: 1.5em; }
-        .logo-area span { color: var(--secondary); font-size: 0.9em; font-weight: bold; }
-        .menu { flex-grow: 1; padding: 20px 0; }
-        .menu a { display: block; padding: 15px 25px; color: #555; text-decoration: none; font-size: 16px; border-left: 4px solid transparent; transition: 0.3s; }
-        .menu a:hover, .menu a.ativo { background-color: #f8f9fa; border-left-color: var(--primary); color: var(--primary); font-weight: bold; }
-        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
-        h1 { margin-top: 0; color: var(--primary); }
-        .form-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); max-width: 600px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        .btn-acao { width: 100%; padding: 12px; background-color: var(--primary); color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
-        .btn-acao:hover { background-color: #004d2a; }
-    </style>
+    <meta name="theme-color" content="#083a4b">
+    <title>Novo cadastro | Espaço Infantil Anjo Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegação principal">
+            <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-anjo-gabriel.png" alt=""><span class="brand-copy"><strong>Anjo Gabriel</strong><span>Gestão escolar</span></span></a>
+            <p class="nav-label">Menu principal</p>
+            <nav class="nav-list">
+                <a class="nav-link" href="index.html"><span data-icon="dashboard"></span>Painel</a>
+                <a class="nav-link active" href="cadastro.html" aria-current="page"><span data-icon="student"></span>Novo cadastro</a>
+                <a class="nav-link" href="contratos.html"><span data-icon="contract"></span>Contratos</a>
+                <a class="nav-link" href="financeiro.html"><span data-icon="wallet"></span>Financeiro</a>
+            </nav>
+            <div class="sidebar-footer"><div class="school-card"><span>Ambiente de gestão</span><strong>Espaço Infantil Anjo Gabriel</strong></div></div>
+        </aside>
+        <button class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
 
-    <aside class="sidebar">
-        <div class="logo-area">
-            <h2>Anjo Gabriel</h2>
-            <span>SISTEMA DE GESTÃO</span>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button>
+                <div class="topbar-title"><strong>Cadastro de aluno</strong><span data-today>Hoje</span></div>
+                <div class="profile-chip"><span class="avatar">AG</span><span>Administração</span></div>
+            </header>
+
+            <main class="page" id="conteudo">
+                <div class="page-header">
+                    <div><p class="eyebrow">Matrículas</p><h1>Novo cadastro</h1><p class="page-subtitle">Registre as informações essenciais da criança e do responsável.</p></div>
+                    <div class="header-actions"><a class="btn btn-secondary" href="index.html">Cancelar</a></div>
+                </div>
+
+                <div class="form-layout">
+                    <section class="panel form-panel" aria-labelledby="titulo-formulario">
+                        <form id="formCadastro">
+                            <div class="form-section">
+                                <div class="section-heading"><span class="section-number">01</span><div><h2 id="titulo-formulario">Dados da criança</h2><p>Informações usadas na matrícula e no contrato.</p></div></div>
+                                <div class="form-grid">
+                                    <div class="form-group full">
+                                        <label for="cadNome">Nome completo da criança</label>
+                                        <input class="field" type="text" id="cadNome" autocomplete="name" placeholder="Ex.: Maria Clara da Silva" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cadDataNascimento">Data de nascimento</label>
+                                        <input class="field" type="date" id="cadDataNascimento" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cadObservacoes">Alergias ou observações <span class="optional">Opcional</span></label>
+                                        <input class="field" type="text" id="cadObservacoes" placeholder="Ex.: alergia a amendoim">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="section-heading"><span class="section-number">02</span><div><h2>Responsável e cobrança</h2><p>Contato principal e dia de vencimento da mensalidade.</p></div></div>
+                                <div class="form-grid">
+                                    <div class="form-group full">
+                                        <label for="cadResponsavel">Nome completo do responsável</label>
+                                        <input class="field" type="text" id="cadResponsavel" autocomplete="name" placeholder="Ex.: Ana Paula da Silva" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cadTelefone">Telefone com WhatsApp</label>
+                                        <input class="field" type="tel" id="cadTelefone" autocomplete="tel" inputmode="tel" placeholder="(44) 99999-9999" required>
+                                        <small class="field-hint">Inclua o DDD para facilitar o contato.</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cadDiaVencimento">Dia de vencimento</label>
+                                        <select class="field" id="cadDiaVencimento" required>
+                                            <option value="">Selecione o dia</option>
+                                            <option value="5">Dia 05</option>
+                                            <option value="10">Dia 10</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" type="reset">Limpar campos</button>
+                                <button class="btn btn-primary" type="submit"><span data-icon="check"></span>Salvar cadastro</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside class="stack" aria-label="Orientações de cadastro">
+                        <section class="panel info-card">
+                            <span class="metric-icon" data-icon="shield"></span>
+                            <h2 style="margin-top: 16px">Cadastro cuidadoso</h2>
+                            <p>Confira os dados antes de salvar. Eles serão usados automaticamente nos contratos e no financeiro.</p>
+                            <div class="check-list">
+                                <div class="check-item"><span class="check-icon" data-icon="check"></span><span>Use os nomes completos da criança e do responsável.</span></div>
+                                <div class="check-item"><span class="check-icon" data-icon="check"></span><span>Registre alergias e restrições importantes.</span></div>
+                                <div class="check-item"><span class="check-icon" data-icon="check"></span><span>Confirme o telefone e o vencimento combinado.</span></div>
+                            </div>
+                        </section>
+                        <section class="panel info-card" style="background: var(--sun-100); border-color: #f3dc9f">
+                            <h2>Depois de salvar</h2>
+                            <p style="margin-bottom: 0">O aluno ficará disponível imediatamente nas páginas de contratos e financeiro.</p>
+                        </section>
+                    </aside>
+                </div>
+            </main>
         </div>
-        <nav class="menu">
-            <a href="index.html">📊 Dashboard</a>
-            <a href="cadastro.html" class="ativo">📝 Novo Cadastro</a>
-            <a href="contratos.html">🖨️ Contratos</a>
-            <a href="financeiro.html">💰 Financeiro</a>
-        </nav>
-    </aside>
+    </div>
 
-    <main class="main-content">
-        <h1>Novo Cadastro de Aluno</h1>
-        <div class="form-container">
-            <form id="formCadastro">
-                <div class="form-group">
-                    <label>Nome da Criança:</label>
-                    <input type="text" id="cadNome" required>
-                </div>
-                <div class="form-group">
-                    <label>Data de Nascimento:</label>
-                    <input type="date" id="cadDataNascimento" required>
-                </div>
-                <div class="form-group">
-                    <label>Nome do Responsável:</label>
-                    <input type="text" id="cadResponsavel" required>
-                </div>
-                <div class="form-group">
-                    <label>Telefone (WhatsApp):</label>
-                    <input type="tel" id="cadTelefone" required>
-                </div>
-                <div class="form-group">
-                    <label>Dia de Vencimento:</label>
-                    <input type="number" id="cadDiaVencimento" min="1" max="31" required>
-                </div>
-                <div class="form-group">
-                    <label>Alergias ou Observações:</label>
-                    <textarea id="cadObservacoes" rows="2"></textarea>
-                </div>
-                <button type="submit" class="btn-acao">Salvar Cadastro</button>
-            </form>
-        </div>
-    </main>
-
+    <div class="toast" id="appToast" role="status" aria-live="polite"><span class="toast-icon" data-icon="check"></span><span><strong>Cadastro salvo</strong><span>As informações foram registradas.</span></span></div>
+    <script src="app.js"></script>
     <script>
-        document.getElementById('formCadastro').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const novoAluno = {
-                nomeCrianca: document.getElementById('cadNome').value,
+        const phoneInput = document.getElementById('cadTelefone');
+        phoneInput.addEventListener('input', () => {
+            let value = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+            if (value.length > 10) value = value.replace(/^(\d{2})(\d{5})(\d{0,4})$/, '($1) $2-$3');
+            else if (value.length > 6) value = value.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+            else if (value.length > 2) value = value.replace(/^(\d{2})(\d+)/, '($1) $2');
+            phoneInput.value = value;
+        });
+
+        document.getElementById('formCadastro').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const newStudent = {
+                nomeCrianca: document.getElementById('cadNome').value.trim(),
                 dataNascimento: document.getElementById('cadDataNascimento').value,
-                nomeResponsavel: document.getElementById('cadResponsavel').value,
-                telefone: document.getElementById('cadTelefone').value,
+                nomeResponsavel: document.getElementById('cadResponsavel').value.trim(),
+                telefone: document.getElementById('cadTelefone').value.trim(),
                 diaVencimento: document.getElementById('cadDiaVencimento').value,
-                observacoes: document.getElementById('cadObservacoes').value
+                observacoes: document.getElementById('cadObservacoes').value.trim()
             };
-            
-            const alunos = JSON.parse(localStorage.getItem('alunosAnjoGabriel')) || [];
-            alunos.push(novoAluno);
-            localStorage.setItem('alunosAnjoGabriel', JSON.stringify(alunos));
-            
+            const students = getStudents();
+            students.push(newStudent);
+            localStorage.setItem('alunosAnjoGabriel', JSON.stringify(students));
             this.reset();
-            alert('Cadastro salvo com sucesso!');
+            showToast('Cadastro salvo com sucesso', `${newStudent.nomeCrianca} já está disponível no sistema.`);
+            document.getElementById('cadNome').focus();
         });
     </script>
 </body>
